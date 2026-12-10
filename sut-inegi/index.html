@@ -271,5 +271,16 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 fill();render();
 }
 </script>
+<script>
+{
+const P='sut-inegi',K=new URLSearchParams(location.search).get('k');
+const SRC={yt:'youtube',wa:'whatsapp',ig:'instagram'}[K]||'diger';
+const hit=k=>fetch('https://abacus.jasoncameron.dev/hit/verimhesabi/'+k).catch(()=>{});
+let seen=false;try{seen=sessionStorage.getItem('vh-'+P)==='1';sessionStorage.setItem('vh-'+P,'1')}catch(e){}
+if(!seen){hit(P);hit(P+'-'+SRC)}
+const c=document.getElementById('copy');if(c)c.addEventListener('click',()=>hit(P+'-kopya'));
+for(const a of document.querySelectorAll('a[href*="whatsapp.com/channel"]'))a.addEventListener('click',()=>hit(P+'-wa-katil'));
+}
+</script>
 </body>
 </html>

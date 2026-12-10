@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verim Hesabı İstatistik</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0a1630;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;padding:clamp(24px,5vw,56px) max(5vw,16px)}
+.w{max-width:820px;margin:0 auto}
+h1{font-family:Archivo,sans-serif;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;line-height:1.05;margin:0 0 8px}
+p{color:#c3cede;margin:0 0 22px}
+.card{background:#15264a;border:1px solid #2b4068;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-family:Archivo,sans-serif;font-size:22px;margin:0 0 4px}
+.tot{font-family:Archivo,sans-serif;font-size:56px;font-weight:800;color:#f4c23d;line-height:1;margin:8px 0 14px}
+.tot small{font:500 15px Inter,sans-serif;color:#b9c5d8;margin-left:8px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar{height:12px;border-radius:6px;background:#0b1a30;overflow:hidden}
+.bar div{height:100%;background:#4cc38b}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;border-top:1px dashed #2b4068;padding-top:12px;font-size:14px;color:#d6deea}
+.ex b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#fff}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#f4c23d;color:#0a1630;cursor:pointer}
+.links{font-size:14px;color:#c3cede}
+.links code{background:#0b1a30;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere;color:#fff}
+</style></head><body><div class="w">
+<h1>Hesaplayıcı istatistikleri</h1>
+<p>Sayfayı kaç kişi açtı, nereden geldi, kaç kişi sonucu kopyaladı. Aynı kişinin aynı oturumdaki tekrar açılışları sayılmaz.</p>
+<div id="cards"></div>
+<p><button type="button" id="yenile">Yenile</button> <span id="durum"></span></p>
+<div class="card links">
+<h2>Hangi linki nereye koyacaksın?</h2>
+<p style="margin:6px 0">Kaynağı ayırmak için linkin sonuna ek koy:</p>
+YouTube açıklaması: <code>verimhesabi.github.io/bildircin?k=yt</code><br>
+WhatsApp kanalı: <code>verimhesabi.github.io/bildircin?k=wa</code><br>
+Instagram: <code>verimhesabi.github.io/bildircin?k=ig</code>
+</div>
+</div>
+<script>
+{
+const PAGES=[['bildircin','Bıldırcın'],['sut-inegi','Süt ineği']];
+const SRC=[['youtube','YouTube'],['whatsapp','WhatsApp'],['instagram','Instagram'],['diger','Diğer / doğrudan']];
+const get=k=>fetch('https://abacus.jasoncameron.dev/get/verimhesabi/'+k).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0).catch(()=>null);
+const nf=n=>n===null?'?':new Intl.NumberFormat('tr-TR').format(n);
+async function load(){
+ document.getElementById('durum').textContent='Yükleniyor…';
+ const html=[];
+ for(const [k,t] of PAGES){
+  const [tot,...rest]=await Promise.all([get(k),...SRC.map(([s])=>get(k+'-'+s)),get(k+'-kopya'),get(k+'-wa-katil')]);
+  const src=rest.slice(0,SRC.length),kop=rest[SRC.length],wa=rest[SRC.length+1];
+  const mx=Math.max(1,...src.map(x=>x||0));
+  html.push(`<div class="card"><h2>${t}</h2><div class="tot">${nf(tot)}<small>ziyaret</small></div>${SRC.map(([s,l],i)=>`<div class="row"><span>${l}</span><div class="bar"><div style="width:${(src[i]||0)/mx*100}%"></div></div><b>${nf(src[i])}</b></div>`).join('')}<div class="ex"><div><b>${nf(kop)}</b>sonucu kopyaladı</div><div><b>${nf(wa)}</b>WhatsApp kanalına tıkladı</div></div></div>`);
+ }
+ document.getElementById('cards').innerHTML=html.join('');
+ document.getElementById('durum').textContent='Son güncelleme: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+}
+document.getElementById('yenile').addEventListener('click',load);
+load();
+}
+</script>
+</body></html>
