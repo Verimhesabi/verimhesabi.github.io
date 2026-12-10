@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Süt İneği Kâr Hesaplayıcı</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday money tool for farmers, plain and trustworthy
+   IDEA a dairy co-op's milk receipt: liters in, lira out, every line itemised
+   PICTURE live net result in large type, gelir vs gider bars on one scale, liter cost on a price scale
+   COLOUR Verim Hesabı brand: navy ground, white ink, bee yellow accent, green for income, red for costs
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: inputs left, result panel right and sticky; phone: title, result, inputs, slim sticky net bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1524);--ink:light-dark(#0f1e33,#eef2f7);--mute:light-dark(#55627a,#9aa8bd);--line:light-dark(#dfe4ec,#22324a);--field:light-dark(#f4f6fa,#101f33);--navy:#0a1630;--navy2:#15264a;--yel:#f4c23d;--grn:#2f9e5b;--red:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;padding-bottom:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:#cfd8e6;font-size:15px}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px #26385c}
+.brand{font-size:17px;color:#fff}
+.top h1{font-size:clamp(32px,5vw,50px);margin:14px 0 8px;text-wrap:balance;max-width:16ch}
+.top p{margin:0 0 22px;color:#c3cede;max-width:60ch}
+.presets{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:22px}
+.presets button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #35507a;background:var(--navy2);color:#fff;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--yel);color:var(--navy);border-color:var(--yel)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div class="brand"><img src="data:image/png;base64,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" alt="Verim Hesabı logosu" width="44" height="44">Verim Hesabı</div>
+    <h1>50 inek ne kadar kazandırır?</h1>
+    <p>Videodaki hesap yüklü. Kendi rakamlarını gir; yıllık kâr-zararı, litre maliyetini ve kâra geçmenin yollarını anında gör.</p>
+    <div class="presets" id="presets"></div>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:start}
+.res{background:var(--navy);color:#fff;border-radius:16px;padding:clamp(18px,2.6vw,28px);position:sticky;top:16px}
+.res .lbl{color:#b9c5d8;font-size:15px}
+.big{font-family:Archivo;font-weight:800;font-size:clamp(40px,6.5vw,68px);letter-spacing:-.03em;line-height:1;margin:6px 0 10px}
+.big.pos{color:#4cc38b}.big.neg{color:#ff8d90}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){grid-column:1/-1}}
+.kpi{background:var(--navy2);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:19px;font-family:Archivo}
+.kpi span{font-size:13px;color:#b9c5d8}
+.bars h3,.scale h3{font-size:17px;margin:18px 0 10px}
+.bar{display:flex;height:30px;border-radius:7px;overflow:hidden;background:#0b1a30}
+.bar div{height:100%;transition:width .35s ease}
+.barrow{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px;font-size:14px;color:#d6deea}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:4px 16px;font-size:13.5px;color:#d6deea;margin-top:8px}
+.leg div{display:flex;justify-content:space-between;gap:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.track{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#2f9e5b33,#e5484d55);margin:10px 0 12px}
+.dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;border:3px solid var(--navy);transform:translate(-50%,-50%);transition:left .35s ease}
+.copy{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.y{background:var(--yel);color:var(--navy);border-color:var(--yel)}
+.copy small{color:#b9c5d8}
+.btn.wa{background:#25d366;color:#06301a;border-color:#25d366;display:inline-flex;align-items:center;text-decoration:none}
+</style>
+<main class="band"><div class="wrap main">
+
+<style>
+form{display:grid;gap:18px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:0}
+legend{font-family:Archivo;font-weight:700;font-size:18px;padding:0 6px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.f:last-child{border-bottom:0}
+.f label{font-size:15px}
+.f label small{display:block;color:var(--mute);font-size:13px}
+.in{display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:9px;padding-right:9px}
+.in input{width:100%;font:500 16px Inter,sans-serif;color:var(--ink);background:transparent;border:0;padding:10px 6px 10px 10px;text-align:right;min-height:44px}
+.in span{font-size:13px;color:var(--mute);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:0}
+.reset{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+<form id="form" autocomplete="off" onsubmit="return false">
+  <div id="groups"></div>
+  <p class="note">Açılış değerleri videodaki hesaptır; kendi işletmenin rakamlarını girdiğinde sonuç anında güncellenir. Girdiklerin bu cihazda hatırlanır.</p>
+  <div><button type="button" class="btn reset" id="reset">Varsayılanlara dön</button></div>
+</form>
+
+<section class="res" aria-live="polite">
+  <div class="lbl">Yıllık net kâr</div>
+  <div class="big num" id="net">—</div>
+  <div class="kpis">
+    <div class="kpi"><b class="num" id="aylik">—</b><span>aylık ortalama</span></div>
+    <div class="kpi"><b class="num" id="basina">—</b><span>inek başına / yıl</span></div>
+    <div class="kpi"><b class="num" id="litre">—</b><span>yıllık süt</span></div>
+  </div>
+  <div class="bars">
+    <h3>Gelir ve gider, aynı ölçekte</h3>
+    <div class="barrow"><span>Gelir</span><div class="bar" id="barG"></div></div>
+    <div class="barrow"><span>Gider</span><div class="bar" id="barC"></div></div>
+    <div class="leg" id="leg"></div>
+  </div>
+  <div class="scale">
+    <h3 id="scaleT">Litre maliyeti</h3>
+    <div class="track" id="track"></div>
+    <div class="leg" id="leg2"></div>
+  </div>
+  <div class="copy">
+    <button type="button" class="btn y" id="copy">Sonucu kopyala</button>
+    <a class="btn wa" href="https://whatsapp.com/channel/0029Vb9wIKyLikgBI4ZciC2B" target="_blank" rel="noopener">WhatsApp kanalına katıl</a>
+    <small id="copied">Sonucu WhatsApp'ta paylaşmak için kopyala</small>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+.lev{background:var(--field)}
+.lev h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+.lev p{margin:0 0 18px;color:var(--mute)}
+.lrows{display:grid;gap:10px}
+.lr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) max-content;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lr .t{font-weight:600}.lr .t small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.lr .m{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.lr .m div{height:100%;background:var(--grn);transition:width .35s ease}
+.lr b{font-family:Archivo;color:var(--grn);font-size:18px}
+@media(max-width:600px){.lr{grid-template-columns:minmax(0,1fr) max-content}.lr .m{grid-column:1/-1;order:3}}
+</style>
+<section class="band lev"><div class="wrap">
+  <h2>Nasıl kâra geçer?</h2>
+  <p>Her satır, tek bir şeyi iyileştirdiğinde yıllık kârın ne kadar artacağını gösterir. Hesap senin girdiğin rakamlarla yapılır.</p>
+  <div class="lrows" id="levers"></div>
+</div></section>
+
+<style>
+.foot{background:var(--navy);color:#c3cede;font-size:14px}
+.foot h2{color:#fff;font-size:26px;margin-bottom:8px}
+.foot a.btn{display:inline-flex;align-items:center;text-decoration:none;margin:6px 0 18px}
+.foot ul{margin:0;padding-left:18px}
+.sticky{display:none}
+@media(max-width:899px){.main{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}
+.sticky{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:10px max(5vw,16px);font-size:15px;border-top:2px solid var(--yel)}
+.sticky b{font-family:Archivo;font-size:20px}}
+@media(max-width:600px){.f{grid-template-columns:minmax(0,1fr) 8.5em}}
+</style>
+<footer class="band foot"><div class="wrap">
+  <h2><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAP90lEQVR42u2da3Bd1XXH19p7n8e9V1eWZcuyZYSNAduAAGNsHgZCCLi80rQhk4a2aZsymVCamXYynTadlC+EaUuZpm1oQttpJi19faF5lJK0QyiPAHWpAxPbYPPwS8a2bNnW477P2Wfv1Q9XODxs60pxrSv0/8354NFcXcnn/rT3WuusvTfnF60hAKaLwi0AEAhAIACBAAQCAAIBCAQgEIBAAEAgAIEABAIQCAAIBCAQgEAAAgEAgQAEAhAIQCAAgQCAQAACAQgEIBAAEAhAIACBAAQCAAIBCAQgEIBAAEAgAIEABAIQCMxpDG7BbIGZiYmYiIhk4osicvzfEAi83xpiZiEhTy7NXObICwk3ZWLFrBUHzELEDIHAO8xRTETe+iyx4r0pBPm+Yry4mF9UjHty4cJC2BmbfNAYru742ibJPCmakaEIArWjOuLFVlPxkuvtWHhhf/fFi+dd2FNYMi8oBCrUrFhExImOg7HXhsV7Yp6piQwCtVmUQ2QriQr1gsuX9l63vPfK/mhRgY2WzIt13nqXOhIiJvFCXpKRuku8jg2JQKC5ixCxYtewXqTn6mXL7rho4dolKtAuca6ekVjit+Oed8Y6RqXjDfKeeab8gUDtESkrVmm50bFs/vm/vnbx9SuYydUz13DMzOp46vUe6YSZk6GyeCEmZGFzdtoiL2IrjaU3r7zgniui7kJWSZoDEp86sWLyzlcOlN6Z1UOgOaePd85bt+ru9St+cY1YZ8sJ65Yycmblk6zy1hhrhTpQ248Szb9xOc0zl2SOFV/8xQ/337rSlhMhZt3abCSiQlPdP14dHFORFhE8ymjf+NZbJ5kXJ02XWHHz+qlqd0wk5J0M/O6H+m9blYw3aLIp612/lCcV6qM/OpCONZRRmMLa1x7WKu6KfCYudT6x3nrnhTLPilVstNGkSDxNKQsSIibOasnqz1/dt/H8dKyupjoNMfk0G35xkDXhUUb7VmWczQqLO9Y9cIuIZI3M1dK0nKQj9dqBUmnnscrukWSk7q1TodGRFmlVI6XYlpKzbl11zicvTkuNqdojXnTOjGw5NLblsM4F4gUCtefoI0TsrTN5o/MheWLN1EyOWLx1jaO18p6RkR8PDT8/WNk/rhSbfDipRqzYJS5/zvxVv7Hep5ma1jTISr317ztcmgVhBIHaeBDSnFVtMt7IRYHY7Cf1FhFijubncr1n925YvuIXLjm6ef9b39sxsm1YGa0jfYoPVYQkcyt/bW3UXWjmXFMcfrwphEc27z/0/GBQCGfWHiLSQWExRDnVaNHIeq9Zlu/r9NY3azPN4h4zkyefOp84HZt5q3sW33Bex/Ku8s6R+pGqjszJ3jCrpT1X9a/8zLqsbqdsjxApFuu2/cmzyZGqCjShoazNwyBJstqB8RPXWiYaKlic2HIi3i/9mZVXfvWjSzeutJWESN6fpokQM/V/7AIO1JRzbyHyPugI3/j7l0dfPWzywQxm7xCo5VKNUGnXyCSpDhNrxcy2lATF6NIvXb/6nitd6sn546k5K1ZG+STrvqRv4dqlrp5ONXb2zgVducHvbt/7r9vCYjTjkxcEauVDExXqka2HbKmlYIU1+8xldXvepy8b+O1rMutFPDGRiK0kaamRluqLr19ucoH4KcbzTsKu3P7HX9vxl5t0aKRt7hBioMn+woxuHKt2DfR2Lut2qZu02NeMkVw9m79msY708Ka32CgiWvyhc866ZVVuUaFv4/lBIRIvLZYNxQtpDgrhnke3bX9okzKKtSJBT/TsmcV8JkNP71501dlTSt9sKVlx56W1A6W9j2677L6blt66iryI866R+cy1Yo94IRKTD7OaffWrLwx+Z7uJA1Iz17qBEWh65SAd6Orese61fYUlnd66Fp84MBEJFc9doHJm2R0Drpr4JPOZb+XbxQsJ6VygI3PspYNb//jpQ8/tDQsRMZG02d9XftEaSDJpMm8r6aJrll1+/8asYafyyIpYsZCI86wmCzdFREiElGYdByRU2nl077dfGXpqtzgxOdMmUTNGoOkMQirUpV0jYXduwZo+V7PcYv347QGDT5DPC0kzM594gQq0jo2Ojavb0W2H3/jm5je/sXls+xEdGx3q9rQHMdAUHDKxefNvNxeXz+9esyQrJc3QuLWZ7ARf1IEhRUoxKSYiV89qw5XaW+NjrwwPv7ivMjjqU29yQVCMxEvb2oMpbIpV6SQLu3PrHril85xuW27ZofeoyOSTrHGk6hqZLSWNY7XKnpHxN441hsrJeMMnmYqMjgzzzC8ahECnPadnX0/jxcU1936ka6DXlhpEzFN5HCpeTCE8/NyeLX/4tNLKJc5bRyJsFAdaGcVNcWTW3BLEQFNsD4pMOtY49OzuoDOef2GP0sqn7oRRzklzulBXdo8OPbVLhYa1asY9KtCseCIqmlVAoOlk9d764Wf3lPeNd/R35fuKpFgyfzwcnlygwdFDz+1VgabjobTM1vsBgaY1DinWgS69cXTomT31I9V4Xpzr7TD5gDWLl4nYxU88DHnXYq6mQHtHDz27RwV69noDgU7HvYuNOD+y9dDQ07vHtg+nIzWllSnGQWx0bHSsdaR1FDCTHG8l+sAJhDT+pxiJvJDisBh5549s2jf8wl5TjOKeQr6vmO/rjDpjnQ+EuGtl97wLesX6GVz+B4HauO9VhJmDjpCIxEl9f6k6OCZe+O0nYufdta77sqU2TZgZAoFTPPgkYlKR0TxRg2bN5EWF5gMwVUGgM6aSkFDzwRcTaZb3914wk9F0vCnDC4lAIEBERIrJCVWrRF5IE5Wllryr9YeZ04yqJaFMmjlaFHNoyHkIBHtYKnWKQ7ppnVm6QHlm1ZD6alW1Ew4xS5pJf68a+GggYcAi41X//Cvu6CgVCiTCEGgO26OoUqMNF+mv3B2tX2W0YRFm1t/Kwq83qMjkiRRzOZEbz9d/cG+eaCI22nnQ3f+P9h9+kBRys28ug0B0mtZvSKNOl65Q3/1yvmc+lypEiXiiIvk6Eet3jVIuk9RKjagZBS3v1Y/8vs6c/Mt/pcUCz665DE31p20Dj8zJ730q7lnAo+OiFTUvZtWvyp6ISDSJIkkkWMalUIl6+zXVhmROvvTL4fwiW0ezK9mHQKfHHpvRgi5ev0qnDQoMv31zpcbmShm6XXaNS1SSYEyi9TR0C+2q00/21DCakpT6F6oVfSqxsywOwhR2evCeChGHwfseizKJ8G/Kj6/koZ3U1UfVq+lARM6SfufGqiIUBpQPSYTbsPEZAp2BtRsn/tBZyDEx0TV04DraL0R1Ct5jT/Pbm6XHib1fMAKB9zS1VimQCVGEP0CVaQh0xoJNwWk9AEAgAIEABAIQCAAIBCAQINSBznDfhVLMMpUSs/deZm/XIAQ6jWilarWGazROuvMBvX9beY6LBWOM9x7GzGmBlFLlUvmigdV3/OzG3t4eNel+dUSpzbbteOPRb32vUqnl8jk4NHcFUkpVypVfuvPnv/aVe+d3dU7pe+/69Cd+5bO/s2/fwSgXeY+5bO4JpJSq1+prLr3obx66L46i8VJtYsswaWGPRO+vvuKSh//i/p/75OdgzxzNwpjZWfu5u+7sKOSqtSQIAqO10dqYyS6twyAoVxobb7jqmmuvqFVqSiF1nXsCee9NHJ137jIRUdM54o+J5bzl/eTcB3KBKQRqSYEJaHobi7E2hiAPCokAAgEIBCAQABAIQCAAgQAEAhAIAAgEIBCAQAACAUCztKFMK9X6U3Mh8Q6NXhCIiJqn3YiUSxXKbGtd70yByhcKSjHaBee6QEqpJEm8yE03XXvByhUt9P6xiH995+BTz7wgRHEUoel97grEzEmSLFzQ9fU/u+9jt9/YetugF/qPJ374+S/cd/Dg4SgOPRZwzUGBmMiLD5T+u79+8OYbN5QrSesbBQrJ7Td/qPMbf3rbx+9y3iulsAhwzmVhSql6uXrbbR+5+cYNpXJda6VbxmgzVqpdt+GyT3z8tnq5qtH0PhfTeGby7rJLLmienjSNrE1E1q0dIMLgM2frQKziOJ72mgdmjqKIlCKCQigkAggEIBAAEAhAIACBAAQCAAIBCAQgEIBAAEAgAIEABAIQCEAgAGa3QEJCMu12ZhEhERI66WIgpuYJK9P6ASwiJP7UhzPL9P/rs7WTsq0E8sdGxpl5Gg55EWYeHS2R93ySfsUstWPjJZFpOsrMR0bG6KQ9tTRek2pdeOrHMwuRYmpYGat6pWbZmeDtIpCI13H0n08+U6sngTFZ5qRlsswZrZI0e+z7T+rQnNAPZibnvv3YE82Fi8771t/f2iwXB/sODP/3/2wOcyc4b0WEjKFSiR7bZIMc24x8czRs6ZLUUj5PL7/pdu6XXEiza3WkDgqL20MgCsNw3559iXW333xdFBkSZmY1GUbrXD4IA/PlBx7+p3/+TqHYccK1hSISxtGWrdv7+8+6av2AMYaotfc3ppAPnJe7f+veFze9nC/kT7buTGve/Lq79kK16lytPDGRUqe6WJFSFBjVUVRDR/yvPlgfOiZhwAKBph3EhHH8w+f/d/eeA93dXWEUivgkTW1q0xNdSZqm1pbL1a2vvH7/g3/10MOP5Au5U0xPTV++/8TTlWoyv6szCEKXZad+f2vtyOjYi5u3fOGLf/Rvjz/Z0Vk8xcpXrajakMc3ZSFTMceBpjSj1J78yii1fHhEfvAje8+fN7bs8oU8z7qFtZxftKbNDiSgarlionBJb08Ux5PEKyw2yQ4NH03r9UJncdLghpm99/VyNddZ7O3p1lqdevk9M9eq1aHDR8VLRzE/+dp7liyjtEHzOmlBp25hgYmUa354lJSmfMyzcVl22wlERFor58Wm1otwC7FtGARKK+dciydmNF9srZ10shAirVQQmKZ5La5vU0zWUeaohZRPtObAEAnN0o0hZkygSY89mcL2LtPNqv6f37/14kWrv0YbLtk2M2VPlmVpanFyUuuSBUEQBKbdHDIzYk9qbde84uVrBvL5HJaRtiKQtXbbq68fOHg4isK2cuhMT2HMlGWuoyP/2c986uz+pZnLcH5bS/U65rHx8jcfeXT/gaEgCNrHIXPGhx+VpsklA6v7z1oyXirh+Ehq+cTFrs7OK9ZfOrhvfxgG7TMGzcQURmL0xFyO4af12+a9N1oRtVel0Zz5aqEJzI7X3rzhw1d1dnZY66BQK3eNlRbvtmx9rZm7ylxO45k5SdJzV5x97Yb1+XyM3cRawVr70kvbtrzyWhjO7SC6OQgxc2oz8d4YDTlaIXOOiKIwJNSBmnFPFAbE2E+s1TTeGDPtkuYHc5NNESHIM6V2BfQDAUJLKwAQCEAgAIEABAIQCAAIBCAQgEAAAgEAgQAEAhAIQCAAIBCAQAACAQgEAAQCEAhAIACBAIBAAAIBCAQgEIBAAEAgAIEABAIQCAAIBCAQgEAAAgEAgQAEAu3G/wGGMeJBjuRqxQAAAABJRU5ErkJggg==" alt="" width="56" height="56" style="vertical-align:middle;border-radius:50%;margin-right:12px">Hesabın hikâyesini izle</h2>
+  <p>Açılış değerleri "50 İnek Ne Kadar Kazandırır?" videosundaki hesaptır. Videoda her kalemin nereden geldiğini anlatıyoruz.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn y" href="https://www.youtube.com/watch?v=Ko0w8dfZ8UA" target="_blank" rel="noopener">Videoyu izle</a><a class="btn" href="https://www.youtube.com/@verimhesabi" target="_blank" rel="noopener">Kanala abone ol</a><a class="btn wa" href="https://whatsapp.com/channel/0029Vb9wIKyLikgBI4ZciC2B" target="_blank" rel="noopener">WhatsApp kanalına katıl</a></div>
+  <p>Yeni hesaplar, haftalık fiyatlar ve destek duyuruları için WhatsApp kanalımızı takip et.</p>
+  <ul>
+    <li>Süt fiyatı: Ulusal Süt Konseyi tavsiye fiyatı 24,30 TL/lt (1 Mayıs 2026'dan beri geçerli). Buzağı temel desteği 2026 için 2.000 TL/baş.</li>
+    <li>Litre maliyeti karşılaştırması: USK hesabı 23,18 TL (Eylül 2026), TÜSEDAD hesabı 29,92 TL (Ekim 2026).</li>
+    <li>Videodaki gibi ahır ve makine yıpranma payı, kredi faizi ve kendi emeğin düşülmedi; bu yüzden sonuç nakit kârdır. İstersen "Amortisman ve faiz" alanına ekle.</li>
+    <li>Fiyatlar bölgeye ve döneme göre değişir; yatırım tavsiyesi değildir.</li>
+  </ul>
+</div></footer>
+<div class="sticky"><span>Yıllık net</span><b class="num" id="stNet">—</b></div>
+
+<script>
+{
+const FIELDS=[
+ {g:'Sürü ve süt',id:'n',l:'Sağmal inek sayısı',u:'baş',v:50,s:1},
+ {g:'Sürü ve süt',id:'lt',l:'Günlük süt',h:'Sağımdaki inek başına ortalama',u:'lt',v:20,s:.5},
+ {g:'Sürü ve süt',id:'gun',l:'Sağım süresi',h:'Kalan günler kuru dönem',u:'gün/yıl',v:305,s:1},
+ {g:'Sürü ve süt',id:'fiyat',l:'Süt satış fiyatı',u:'TL/lt',v:24.3,s:.1},
+ {g:'Sürü ve süt',id:'destek',l:'Çiğ süt desteği',h:'Litre başına',u:'TL/lt',v:.2,s:.05},
+ {g:'Yem (sağımdaki inek, günlük)',id:'skg',l:'Süt yemi',u:'kg/gün',v:9,s:.5},
+ {g:'Yem (sağımdaki inek, günlük)',id:'stl',l:'Süt yemi fiyatı',u:'TL/kg',v:20.4,s:.1},
+ {g:'Yem (sağımdaki inek, günlük)',id:'sil',l:'Mısır silajı',u:'kg/gün',v:25,s:1},
+ {g:'Yem (sağımdaki inek, günlük)',id:'siltl',l:'Silaj fiyatı',u:'TL/kg',v:4.5,s:.1},
+ {g:'Yem (sağımdaki inek, günlük)',id:'ot',l:'Kuru ot',u:'kg/gün',v:3,s:.5},
+ {g:'Yem (sağımdaki inek, günlük)',id:'ottl',l:'Kuru ot fiyatı',u:'TL/kg',v:8,s:.1},
+ {g:'Yem (sağımdaki inek, günlük)',id:'kuru',l:'Kuru dönem yemi',h:'Kurudaki inek başına günlük',u:'TL/gün',v:150,s:5},
+ {g:'İşletme giderleri',id:'isci',l:'Çalışan sayısı',u:'kişi',v:2,s:1},
+ {g:'İşletme giderleri',id:'maas',l:'Çalışan maliyeti',h:'Kişi başı aylık',u:'TL/ay',v:35000,s:500},
+ {g:'İşletme giderleri',id:'vet',l:'Veteriner, ilaç, aşı, tohumlama',h:'İnek başına yıllık',u:'TL/yıl',v:5000,s:250},
+ {g:'İşletme giderleri',id:'enerji',l:'Elektrik, su, mazot, makine bakımı',u:'TL/yıl',v:360000,s:5000},
+ {g:'İşletme giderleri',id:'diger',l:'Altlık, sigorta, hayvan kaybı',u:'TL/yıl',v:250000,s:5000},
+ {g:'İşletme giderleri',id:'yen',l:'Yıllık yenilenen inek',h:'Ayıklanan inek ve yerine büyütülen düve',u:'baş',v:10,s:1},
+ {g:'İşletme giderleri',id:'duve',l:'Düve büyütme gideri',h:'Düve başına, yıla bölünmüş',u:'TL/yıl',v:100000,s:1000},
+ {g:'İşletme giderleri',id:'amort',l:'Amortisman ve faiz',h:'Ahır, makine yıpranması, kredi faizi',u:'TL/yıl',v:0,s:5000},
+ {g:'Diğer gelirler',id:'bzo',l:'Buzağılama oranı',h:'Yılda inek başına',u:'%',v:90,s:1},
+ {g:'Diğer gelirler',id:'bzf',l:'Buzağı satış fiyatı',h:'Sürüde kalan düveler hariç',u:'TL/baş',v:40000,s:500},
+ {g:'Diğer gelirler',id:'bzd',l:'Buzağı desteği',u:'TL/baş',v:2000,s:100},
+ {g:'Diğer gelirler',id:'kkg',l:'Ayıklanan inek ağırlığı',u:'kg canlı',v:550,s:10},
+ {g:'Diğer gelirler',id:'kfi',l:'Canlı kilo fiyatı',u:'TL/kg',v:450,s:5},
+ {g:'Diğer gelirler',id:'gubre',l:'Gübre satışı',h:'İnek başına yıllık',u:'TL/yıl',v:0,s:100}
+];
+const DEF=Object.fromEntries(FIELDS.map(f=>[f.id,f.v]));
+const PRESETS=[
+ {k:'aile',t:'10 inek aile işletmesi',p:{n:10,isci:0,lt:17,enerji:90000,diger:60000,yen:2}},
+ {k:'50',t:'50 inek (videodaki)',p:{}},
+ {k:'100',t:'100 inek',p:{n:100,isci:4,lt:22,enerji:650000,diger:480000,yen:20}}
+];
+const KEY='vh-inek-v2';
+let st={...DEF},preset='50';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v){st={...DEF,...s.v};preset=s.p||''}}catch(e){}
+
+const tl=x=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(Math.round(x))+' TL';
+const tl2=x=>new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(x)+' TL';
+const nf=x=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(Math.round(x));
+const short=x=>{const a=Math.abs(x),s=x<0?'-':'';if(a>=1e6)return s+new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(a/1e6)+' milyon TL';return s+tl(a)};
+const $=id=>document.getElementById(id);
+
+function calc(p){
+ const gun=Math.min(365,p.gun),litre=p.n*p.lt*gun,born=p.n*p.bzo/100;
+ const g={sut:litre*p.fiyat,buz:Math.max(0,born-p.yen)*p.bzf,ayik:p.yen*p.kkg*p.kfi,des:litre*p.destek+born*p.bzd,gub:p.n*p.gubre};
+ const c={syem:p.n*gun*p.skg*p.stl,kaba:p.n*gun*(p.sil*p.siltl+p.ot*p.ottl),kuru:p.n*(365-gun)*p.kuru,isci:p.isci*p.maas*12,vet:p.n*p.vet,ener:p.enerji,diger:p.diger,duve:p.yen*p.duve,amort:p.amort};
+ const G=Object.values(g).reduce((a,b)=>a+b,0),C=Object.values(c).reduce((a,b)=>a+b,0);
+ return{litre,g,c,G,C,net:G-C,lc:litre>0?C/litre:0};
+}
+
+const groups=[...new Set(FIELDS.map(f=>f.g))];
+$('groups').outerHTML=groups.map(g=>`<fieldset><legend>${g}</legend>${FIELDS.filter(f=>f.g===g).map(f=>`<div class="f"><label for="i-${f.id}">${f.l}${f.h?`<small>${f.h}</small>`:''}</label><div class="in"><input id="i-${f.id}" type="number" inputmode="decimal" min="0" step="${f.s}" data-k="${f.id}"><span>${f.u}</span></div></div>`).join('')}</fieldset>`).join('');
+$('presets').innerHTML=PRESETS.map(p=>`<button type="button" data-p="${p.k}">${p.t}</button>`).join('');
+
+function fill(){for(const f of FIELDS)$('i-'+f.id).value=st[f.id]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:st,p:preset}))}catch(e){}}
+
+const GC=[['sut','Süt satışı','#4cc38b'],['buz','Buzağı satışı','#2f9e5b'],['ayik','Ayıklanan inek','#9fe0bd'],['des','Destekler','#d3f3e1'],['gub','Gübre','#7fb89a']];
+const CC=[['syem','Süt yemi','#ff6b6f'],['kaba','Silaj ve kuru ot','#ff9a8b'],['kuru','Kuru dönem yemi','#ffc2b8'],['isci','İşçilik','#f4c23d'],['vet','Veteriner','#ffd98a'],['ener','Enerji ve bakım','#e58a4d'],['diger','Altlık, sigorta, kayıp','#b98a6a'],['duve','Düve büyütme','#c45a7a'],['amort','Amortisman ve faiz','#9b7fd1']];
+let last='';
+
+function render(){
+ const r=calc(st),mx=Math.max(r.G,r.C)||1;
+ const net=$('net');net.textContent=short(r.net);net.className='big num '+(r.net>=0?'pos':'neg');
+ $('stNet').textContent=short(r.net);
+ $('aylik').textContent=tl(r.net/12);
+ $('basina').textContent=st.n>0?tl(r.net/st.n):'—';
+ $('litre').textContent=nf(r.litre)+' lt';
+ const seg=(o,arr)=>arr.filter(([k])=>o[k]>0).map(([k,t,col])=>`<div title="${t}" style="width:${o[k]/mx*100}%;background:${col}"></div>`).join('');
+ $('barG').innerHTML=seg(r.g,GC);$('barC').innerHTML=seg(r.c,CC);
+ const row=(o,arr)=>arr.filter(([k])=>o[k]>0).map(([k,t,col])=>`<div><span><i style="background:${col}"></i>${t}</span><span class="num">${short(o[k])}</span></div>`).join('');
+ $('leg').innerHTML=row(r.g,GC)+row(r.c,CC)+`<div><span><b>Toplam gelir</b></span><b class="num">${short(r.G)}</b></div><div><span><b>Toplam gider</b></span><b class="num">${short(r.C)}</b></div>`;
+ const M=[['Senin litre maliyetin',r.lc,'#fff'],['Süt fiyatı',st.fiyat,'#f4c23d'],['USK maliyet (Eyl. 2026)',23.18,'#7aa7e0'],['TÜSEDAD maliyet (Eki. 2026)',29.92,'#ff8d90']];
+ const vals=M.map(m=>m[1]),lo=Math.max(0,Math.min(...vals)-2),hi=Math.max(...vals)+2;
+ $('track').innerHTML=M.map(([t,v,col])=>`<span class="dot" title="${t}" style="left:${(v-lo)/(hi-lo)*100}%;background:${col}"></span>`).join('');
+ $('leg2').innerHTML=M.map(([t,v,col])=>`<div><span><i style="background:${col};border-radius:50%"></i>${t}</span><span class="num">${tl2(v)}</span></div>`).join('');
+ const sutNet=r.g.sut-r.C;
+ $('scaleT').textContent=r.lc>st.fiyat?`Sadece süte bakarsan yılda ${short(-sutNet)} zarar; kârı buzağı ve kesimlik inek getiriyor`:`Süt tek başına giderleri karşılıyor: litre maliyetin fiyatın ${tl2(st.fiyat-r.lc)} altında`;
+ const L=[
+  ['Verimi artır','Sağımdaki inek başına +2 lt/gün',{lt:st.lt+2}],
+  ['Sütü işle ya da iyi sat','Peynir, yoğurt, kooperatif: +1 TL/lt',{fiyat:st.fiyat+1}],
+  ['Kaba yemi kendin üret','Silaj ve kuru ot %30 daha ucuz',{siltl:st.siltl*.7,ottl:st.ottl*.7}],
+  ['Erkek buzağıyı besiye al','Buzağı başına +15.000 TL değer',{bzf:st.bzf+15000}],
+  ['Süt yemini toplu al','Süt yemi 1 TL/kg ucuz',{stl:Math.max(0,st.stl-1)}],
+  ['Desteklere başvur','Çiğ süt desteği +0,50 TL/lt',{destek:st.destek+.5}]
+ ].map(([t,h,ch])=>[t,h,calc({...st,...ch}).net-r.net]).sort((a,b)=>b[2]-a[2]);
+ const lm=Math.max(...L.map(x=>x[2]),1);
+ $('levers').innerHTML=L.map(([t,h,d])=>`<div class="lr"><div class="t">${t}<small>${h}</small></div><div class="m"><div style="width:${Math.max(0,d)/lm*100}%"></div></div><b class="num">+${short(d)}</b></div>`).join('');
+ last=`Verim Hesabı - Süt İneği Kâr Hesabı\n${st.n} inek, ${st.lt} lt/gün, süt ${tl2(st.fiyat)}\nYıllık gelir: ${short(r.G)}\nYıllık gider: ${short(r.C)}\nYıllık net: ${short(r.net)} (aylık ${tl(r.net/12)})\nLitre maliyeti: ${tl2(r.lc)}\nVideo: https://www.youtube.com/watch?v=Ko0w8dfZ8UA\nWhatsApp kanalı: https://whatsapp.com/channel/0029Vb9wIKyLikgBI4ZciC2B`;
+ for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',b.dataset.p===preset);
+}
+
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const v=parseFloat(e.target.value);st[k]=isFinite(v)&&v>=0?v:0;preset='';save();render()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS.find(x=>x.k===b.dataset.p);st={...DEF,...p.p};preset=p.k;fill();save();render()});
+$('reset').addEventListener('click',()=>{st={...DEF};preset='50';fill();save();render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copied').textContent='Kopyalandı, WhatsApp\'a yapıştırabilirsin'}catch(e){$('copied').textContent='Kopyalanamadı; ekran görüntüsü alabilirsin'}});
+
+fill();render();
+}
+</script>
+</body>
+</html>
