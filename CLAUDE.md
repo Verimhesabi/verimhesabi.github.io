@@ -7,3 +7,4 @@ Site adresi: https://verimhesabi.github.io/
 - Her hesaplayıcının altında ana sayfaya dönen "Diğer hesaplayıcılar" bağlantısı, YouTube ve WhatsApp kanalı bağlantıları bulunur.
 - Paylaşılan link ana sayfadır; insanlar istedikleri hesaplayıcıyı oradan seçer.
 - `istatistik/` hesaplayıcı değildir, listeye eklenmez.
+- Her sayfada WhatsApp önizlemesi için og: etiketleri bulunur (başlık, açıklama, `medya/onizleme.png`). Yeni hesaplayıcı eklenince bu etiketler de eklenir; ana sayfa listesi değişirse önizleme resmindeki hesaplayıcı adları da güncellenir.
