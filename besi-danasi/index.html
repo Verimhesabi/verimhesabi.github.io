@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besi Danası Kâr Hesaplayıcı | Verim Hesabı</title>
+<meta name="description" content="Besi danası kesimhaneye mi, kurban pazarına mı? Tosun başı kâr-zararı ve asgari ücret için kaç tosun gerektiğini kendi rakamlarınla hesapla.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Verim Hesabı"><meta property="og:title" content="Besi Danası Kâr Hesaplayıcı | Verim Hesabı"><meta property="og:description" content="Besi danası kesimhaneye mi, kurban pazarına mı? Tosun başı kâr-zararı ve asgari ücret için kaç tosun gerektiğini kendi rakamlarınla hesapla."><meta property="og:url" content="https://verimhesabi.github.io/besi-danasi/"><meta property="og:image" content="https://verimhesabi.github.io/medya/onizleme-v2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ortak/hesap.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"><span id="sbarL">Net kâr</span><strong id="sbarV">0 TL</strong></div>
+<header class="top">
+  <div class="brand"><span><b>V</b>Verim Hesabı</span><a href="../">← Tüm hesaplayıcılar</a></div>
+  <h1>Besi danası kâr eder mi? Kendi rakamınla hesapla</h1>
+  <p class="lead">Aynı dana, kesimhaneye giderse zarar, kurban pazarına giderse kâr ettirebiliyor. İki yolu da dene. Kutulardaki rakamlar Aralık 2026 için örnek değerlerdir, kesin fiyat değildir.</p>
+  <div class="modes" id="modes" role="group" aria-label="Satış yolu"></div>
+</header>
+<main>
+  <section class="panel res" aria-live="polite">
+    <h2 id="rTitle"></h2>
+    <p class="note" id="rSub"></p>
+    <div class="big" id="net">0 TL</div>
+    <div class="note" id="netNote"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend" id="legend"></div>
+    <div class="asg" id="asg"></div>
+    <div class="tips">
+      <h3>Nasıl kâra geçer?</h3>
+      <div id="tips"></div>
+    </div>
+    <details><summary>Hesabın dökümü</summary><table class="sum" id="sum"></table></details>
+  </section>
+  <section class="panel">
+    <h2>Rakamların</h2>
+    <p class="note">Bildiğin fiyatları gir. Bilmediklerini örnek değerde bırakabilirsin.</p>
+    <form id="form" autocomplete="off"></form>
+    <div class="acts">
+      <span id="presets" style="display:contents"></span>
+      <button type="button" class="btn" id="reset">Örnek değerlere dön</button>
+      <button type="button" class="btn pri" id="copy">Sonucu kopyala</button>
+    </div>
+    <p class="note" id="copied" style="margin-top:8px"></p>
+  </section>
+</main>
+<footer class="foot">
+  <p>Bu hesap fikir vermek içindir, yatırım tavsiyesi değildir. Maliyet, Ulusal Kırmızı Et Konseyi'nin karkas kilo maliyetidir (dana alımı, yem, veteriner dahil). Senin emeğin, ahır yatırımı ve kredi faizi dahil değil. Kurban yılda bir kez gelir; hayvanı o güne yetiştirmek ve alıcı bulmak gerekir.</p>
+  <div class="acts">
+    <a class="btn" href="../">Diğer hesaplayıcılar</a>
+    
+    <a class="btn" href="https://www.youtube.com/@verimhesabi" target="_blank" rel="noopener">YouTube kanalı</a>
+    <a class="btn wa" href="https://whatsapp.com/channel/0029Vb9wIKyLikgBI4ZciC2B" target="_blank" rel="noopener">WhatsApp kanalına katıl</a>
+  </div>
+</footer>
+<script>
+window.VH={name:"Besi danası",key:"vh-besi-v1",url:"https://verimhesabi.github.io/besi-danasi/",presets:[["1 dana", {"n": 1}], ["5 tosun", {"n": 5}], ["10 dana", {"n": 10}]],
+models:{
+ kurban:{label:'Kurban pazarına (canlı)',title:'Bir besi döneminin sonucu',unit:'tosun',
+  fields:[
+   ['Sürü',[['n','Tosun sayısı','adet',5,1]]],
+   ['Ağırlık',[['k','Karkas ağırlığı','kg',300,5],['r','Karkas randımanı','%',57,0.5,'Canlı ağırlığın ne kadarı karkas olur']]],
+   ['Maliyet',[['m','Üretim maliyeti (kg karkas başı)','TL/kg',660,5,'Dana alımı, yem, veteriner dahil (UKON, 2026 sonu)'],['e','Kurbana kadar ek bakım, nakliye (baş başı)','TL',0,500]]],
+   ['Satış',[['s','Kurban pazarında canlı kilo fiyatı','TL/kg',510,5,'Sivas, 2026']]]
+  ],
+  calc(x){
+   const canli=x.k/Math.max(x.r/100,1e-9),gelir=canli*x.s,mal=x.k*x.m;
+   const inc=[['Kurbanlık satışı',x.n*gelir]];
+   const cost=[['Üretim maliyeti',x.n*mal],['Ek bakım, nakliye',x.n*x.e]];
+   const I=inc[0][1],C=cost[0][1]+cost[1][1],N=I-C,per=N/Math.max(x.n,1);
+   return {inc,cost,I,C,N,perYear:per,
+    kpis:[['Tosun başı kâr',per,'TL'],['Canlı ağırlık',canli,'kg'],['Tosun başı satış',gelir,'tl'],['Tosun başı maliyet',mal+x.e,'tl']],
+    be:[['Zarar etmemek için en düşük canlı fiyat',(mal+x.e)/Math.max(canli,1e-9),'TL/kg canlı'],['Maliyetin en fazla şu olabilir',(gelir-x.e)/Math.max(x.k,1e-9),'TL/kg karkas']],
+    levers:[['Pazarlıkta canlı kiloya 25 TL fazla alırsan',{s:x.s+25}],['Yemi toplu alıp maliyeti %5 düşürürsen',{m:x.m*0.95}],['Tosunlar 20 kg daha fazla karkas verirse',{k:x.k+20}],['Satamayıp 1 ay daha beslersen (baş 6.000 TL)',{e:x.e+6000}]]};
+  }
+ },
+ kesim:{label:'Kesimhaneye (karkas)',title:'Bir besi döneminin sonucu',unit:'dana',
+  fields:[
+   ['Sürü',[['n','Dana sayısı','adet',10,1]]],
+   ['Ağırlık',[['k','Karkas ağırlığı','kg',300,5]]],
+   ['Maliyet',[['m','Üretim maliyeti (kg karkas başı)','TL/kg',660,5,'Dana alımı, yem, veteriner dahil (UKON, 2026 sonu)']]],
+   ['Satış',[['s','Kesimhane karkas kilo fiyatı','TL/kg',601,1,'Aralık 2026 başı']]]
+  ],
+  calc(x){
+   const gelir=x.k*x.s,mal=x.k*x.m;
+   const inc=[['Karkas satışı',x.n*gelir]];
+   const cost=[['Üretim maliyeti',x.n*mal]];
+   const I=inc[0][1],C=cost[0][1],N=I-C,per=N/Math.max(x.n,1);
+   return {inc,cost,I,C,N,perYear:per,
+    kpis:[['Dana başı',per,'TL'],['Kilo başı fark',x.s-x.m,'TL/kg'],['Dana başı satış',gelir,'tl'],['Dana başı maliyet',mal,'tl']],
+    be:[['Zarar etmemek için en düşük karkas fiyatı',x.m,'TL/kg karkas']],
+    levers:[['Karkas fiyatı %10 artarsa',{s:x.s*1.1}],['Maliyeti %10 düşürürsen',{m:x.m*0.9}]]};
+  }
+ }
+}
+};
+</script>
+<script src="../ortak/hesap.js"></script>
+</body>
+</html>

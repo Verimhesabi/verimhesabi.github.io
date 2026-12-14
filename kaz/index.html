@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaz Kâr Hesaplayıcı | Verim Hesabı</title>
+<meta name="description" content="100 kaz palazı bir sezonda ne kadar kazandırır? Canlı mı, kesip kendin mi satmalı? Kendi rakamlarınla hesapla.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Verim Hesabı"><meta property="og:title" content="Kaz Kâr Hesaplayıcı | Verim Hesabı"><meta property="og:description" content="100 kaz palazı bir sezonda ne kadar kazandırır? Canlı mı, kesip kendin mi satmalı? Kendi rakamlarınla hesapla."><meta property="og:url" content="https://verimhesabi.github.io/kaz/"><meta property="og:image" content="https://verimhesabi.github.io/medya/onizleme-v2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ortak/hesap.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"><span id="sbarL">Net kâr</span><strong id="sbarV">0 TL</strong></div>
+<header class="top">
+  <div class="brand"><span><b>V</b>Verim Hesabı</span><a href="../">← Tüm hesaplayıcılar</a></div>
+  <h1>Kaz kâr eder mi? Kendi rakamınla hesapla</h1>
+  <p class="lead">Aynı kaz, canlı aracıya giderse başka, kesip kendin satarsan bambaşka kazandırıyor. İki yolu da dene. Kutulardaki rakamlar Aralık 2026 için örnek değerlerdir, kesin fiyat değildir.</p>
+  <div class="modes" id="modes" role="group" aria-label="Satış yolu"></div>
+</header>
+<main>
+  <section class="panel res" aria-live="polite">
+    <h2 id="rTitle"></h2>
+    <p class="note" id="rSub"></p>
+    <div class="big" id="net">0 TL</div>
+    <div class="note" id="netNote"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend" id="legend"></div>
+    <div class="asg" id="asg"></div>
+    <div class="tips">
+      <h3>Nasıl kâra geçer?</h3>
+      <div id="tips"></div>
+    </div>
+    <details><summary>Hesabın dökümü</summary><table class="sum" id="sum"></table></details>
+  </section>
+  <section class="panel">
+    <h2>Rakamların</h2>
+    <p class="note">Bildiğin fiyatları gir. Bilmediklerini örnek değerde bırakabilirsin.</p>
+    <form id="form" autocomplete="off"></form>
+    <div class="acts">
+      <span id="presets" style="display:contents"></span>
+      <button type="button" class="btn" id="reset">Örnek değerlere dön</button>
+      <button type="button" class="btn pri" id="copy">Sonucu kopyala</button>
+    </div>
+    <p class="note" id="copied" style="margin-top:8px"></p>
+  </section>
+</main>
+<footer class="foot">
+  <p>Bu hesap fikir vermek içindir, yatırım tavsiyesi değildir. Kayıp oranı, mera durumu ve kesilmiş kaz fiyatı bölgeye göre çok değişir. Barınak bir kerelik yatırım olduğu için sezon sonucuna yazılmadı, ayrıca gösterildi. Damızlıktan palaz üretimi ve kurutulmuş kaz satışı hesaba katılmadı.</p>
+  <div class="acts">
+    <a class="btn" href="../">Diğer hesaplayıcılar</a>
+    
+    <a class="btn" href="https://www.youtube.com/@verimhesabi" target="_blank" rel="noopener">YouTube kanalı</a>
+    <a class="btn wa" href="https://whatsapp.com/channel/0029Vb9wIKyLikgBI4ZciC2B" target="_blank" rel="noopener">WhatsApp kanalına katıl</a>
+  </div>
+</footer>
+<script>
+(function(){window.KAZ=function(x,s,p,lbl){
+ const sold=x.n*(1-x.m/100);
+ const inc=[[lbl,sold*s]];
+ const cost=[['Palaz',x.n*x.c],['Arpa, buğday',x.n*x.t*x.tp],['Palaz yemi',x.n*x.pk*x.pp],['Aşı, ilaç, altlık',x.n*x.v],['Kesim, işleme',sold*p],['Emek (çoban)',x.e*x.a]];
+ const I=inc[0][1],C=cost.reduce((a,b)=>a+b[1],0),N=I-C,grain=x.n*x.t*x.tp;
+ return {inc,cost,I,C,N,perYear:N/Math.max(x.n,1),
+  kpis:[['Palaz başı kâr',N/Math.max(x.n,1),'TL'],['Satılan kaz',sold,'adet'],['Kaz başı maliyet',C/Math.max(sold,1e-9),'tl'],['İlk yıl, barınak dahil',N-x.b,'TL']],
+  be:[['Zarar etmemek için kaz başı en düşük fiyat',C/Math.max(sold,1e-9),'TL/tane'],['Arpayı en fazla şu fiyata alabilirsin',(I-(C-grain))/Math.max(x.n*x.t,1e-9),'TL/kg']],
+  levers:[[x.e>0?'Çobanı bırakıp kendin güdersen':'Emeğini maaş olarak yazarsan (ayda 15.000 TL)',{e:x.e>0?0:15000}],['Kaybı yarıya indirirsen',{m:x.m/2}],['Merayı iyi kullanıp arpayı %25 azaltırsan',{t:x.t*0.75}],['Palazların yarısını kendi damızlığından çıkarırsan',{c:x.c/2}]]};
+}})();
+window.VH={name:"Kaz",key:"vh-kaz-v1",url:"https://verimhesabi.github.io/kaz/",presets:[["50 palaz", {"n": 50}], ["100 palaz", {"n": 100}], ["300 palaz", {"n": 300}]],
+models:{
+ kesip:{label:'Kesip kendin sat',title:'Bir sezonun sonucu (Mayıs–Aralık)',unit:'kaz',
+  fields:[
+   ['Sürü',[['n','Palaz sayısı','adet',100,1],['c','Palaz fiyatı','TL/adet',450,10,'Bir haftalık'],['m','Kayıp','%',12,1,'Soğuk, ezilme, tilki']]],
+   ['Yem',[['pk','Palaz yemi, ilk 4 hafta (palaz başı)','kg',3,0.5],['pp','Palaz yemi fiyatı','TL/kg',30,0.5],['t','Arpa, buğday, yaz + besi (palaz başı)','kg',27,1,'Merası iyi olan daha az kullanır'],['tp','Arpa fiyatı','TL/kg',16,0.5]]],
+   ['Diğer',[['v','Aşı, ilaç, altlık (palaz başı)','TL',50,5],['e','Çoban maaşı (emek)','TL/ay',0,500,'Kendin güdüyorsan 0 bırak'],['a','Sezon süresi','ay',7,1],['b','Barınak, çit, havuz (bir kerelik)','TL',35000,1000,'Sezon sonucuna yazılmaz']]],
+   ['Satış',[['s','Kesilmiş kaz fiyatı (tanesi)','TL',4500,50,'Kasım 2026, Kars yöresi'],['p','Kesim, yolma, tuz, paket (kaz başı)','TL',400,10]]]
+  ],
+  calc(x){return KAZ(x,x.s,x.p,'Kesilmiş kaz satışı')}
+ },
+ canli:{label:'Canlı aracıya',title:'Bir sezonun sonucu (Mayıs–Aralık)',unit:'kaz',
+  fields:[
+   ['Sürü',[['n','Palaz sayısı','adet',100,1],['c','Palaz fiyatı','TL/adet',450,10,'Bir haftalık'],['m','Kayıp','%',12,1,'Soğuk, ezilme, tilki']]],
+   ['Yem',[['pk','Palaz yemi, ilk 4 hafta (palaz başı)','kg',3,0.5],['pp','Palaz yemi fiyatı','TL/kg',30,0.5],['t','Arpa, buğday, yaz + besi (palaz başı)','kg',27,1,'Merası iyi olan daha az kullanır'],['tp','Arpa fiyatı','TL/kg',16,0.5]]],
+   ['Diğer',[['v','Aşı, ilaç, altlık (palaz başı)','TL',50,5],['e','Çoban maaşı (emek)','TL/ay',0,500,'Kendin güdüyorsan 0 bırak'],['a','Sezon süresi','ay',7,1],['b','Barınak, çit, havuz (bir kerelik)','TL',35000,1000,'Sezon sonucuna yazılmaz']]],
+   ['Satış',[['s','Canlı kaz fiyatı (tanesi)','TL',2000,50,'Aracıya toplu satış']]]
+  ],
+  calc(x){return KAZ(x,x.s,0,'Canlı kaz satışı')}
+ }
+}
+};
+</script>
+<script src="../ortak/hesap.js"></script>
+</body>
+</html>

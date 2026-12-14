@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köyde Asgari Ücret İçin Kaç Hayvan? | Verim Hesabı</title>
+<meta name="description" content="Koyun, süt ineği, besi danası, tavuk ve kaz: köyde asgari ücret kazanmak için kaç hayvan lazım? Kendi rakamlarınla hesapla.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Verim Hesabı"><meta property="og:title" content="Köyde Asgari Ücret İçin Kaç Hayvan? | Verim Hesabı"><meta property="og:description" content="Koyun, süt ineği, besi danası, tavuk ve kaz: köyde asgari ücret kazanmak için kaç hayvan lazım? Kendi rakamlarınla hesapla."><meta property="og:url" content="https://verimhesabi.github.io/asgari-ucret/"><meta property="og:image" content="https://verimhesabi.github.io/medya/onizleme-v2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ortak/hesap.css">
+<style>
+.wrap{max-width:900px;margin:-48px auto 0;padding:0 max(4vw,16px) 40px;display:grid;gap:16px}
+.tgt{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;align-items:end}
+.tgt label{display:block;font-weight:700;font-size:14px;color:var(--soft);margin-bottom:6px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;font:600 15px Manrope,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#0f1f3d}
+.goal{margin-top:14px;font-size:15px}
+.goal b{font-size:20px}
+.an{display:grid;grid-template-columns:minmax(0,1fr) 10.5em minmax(7.5em,auto);gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.an:last-child{border-bottom:0}
+.an h3{margin:0;font-size:17px}
+.an p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.an p a{color:var(--ink);font-weight:700}
+.an .ans{text-align:right;font-weight:800;font-size:20px;white-space:nowrap}
+.an .ans small{display:block;font-size:12px;font-weight:600;color:var(--soft)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 10.5em minmax(7.5em,auto);gap:12px;font-size:13px;font-weight:700;color:var(--soft);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.hd span:last-child{text-align:right}
+@media(max-width:560px){.an,.hd{grid-template-columns:minmax(0,1fr) auto}.an .inp{grid-column:1;grid-row:2}.an .ans{grid-column:2;grid-row:1/3}.hd span:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span><b>V</b>Verim Hesabı</span><a href="../">← Tüm hesaplayıcılar</a></div>
+  <h1>Köyde asgari ücret için kaç hayvan lazım?</h1>
+  <p class="lead">Bir hayvan, bütün masraflar çıktıktan sonra sana yılda kaç lira bırakıyor? Bu rakamı asgari ücrete bölünce gereken hayvan sayısı çıkıyor. Rakamlar videodaki Aralık 2026 hesabıdır; kendi bölgenin rakamını yazabilirsin.</p>
+</header>
+<div class="wrap">
+  <section class="panel">
+    <h2>Hedef</h2>
+    <div class="tgt">
+      <div><label for="ay">Asgari ücret (net, aylık)</label><div class="inp"><input id="ay" type="number" inputmode="decimal" min="0" step="100" value="28075.5"><span>TL/ay</span></div></div>
+      <div><label for="bk">Bağ-Kur primi (indirimli, aylık)</label><div class="inp"><input id="bk" type="number" inputmode="decimal" min="0" step="100" value="10156.73"><span>TL/ay</span></div></div>
+      <div><label id="bkl">Bağ-Kur'u da kendin öde</label><div class="seg" role="group" aria-labelledby="bkl"><button type="button" id="bk0" aria-pressed="true">Hayır</button><button type="button" id="bk1" aria-pressed="false">Evet</button></div></div>
+    </div>
+    <p class="goal">Yıllık hedef: <b id="goal">336.906 TL</b></p>
+    <p class="note" style="margin:0">Asgari ücretlinin sigortasını işveren öder; köyde Bağ-Kur'u sen ödersin. Senin emeğin hesaba dahil değil, çünkü o emeğin karşılığı zaten aradığımız maaş. Hayvanları ve ahırı satın alma parası da dahil değil.</p>
+  </section>
+  <section class="panel">
+    <h2>Hayvanlar</h2>
+    <p class="note">Ortadaki kutu: bir hayvanın sana yılda bıraktığı net kâr. Değiştirirsen sonuç anında güncellenir. Ayrıntılı hesap için hayvanın adına dokun.</p>
+    <div class="hd"><span>Hayvan ve satış yolu</span><span>Baş başına yıllık kâr</span><span>Gereken</span></div>
+    <div id="list"></div>
+    <div class="acts" style="margin-top:14px">
+      <button type="button" class="btn" id="reset">Örnek değerlere dön</button>
+      <button type="button" class="btn pri" id="copy">Sonucu kopyala</button>
+    </div>
+    <p class="note" id="copied" style="margin-top:8px"></p>
+  </section>
+  <section class="panel">
+    <h2>Nasıl kâra geçer?</h2>
+    <div class="tip"><span><b>Aracıyı çıkar.</b> Besi danası kesimhanede zarar, kurban pazarında kâr. Yumurta toptancıda zarar, köyden doğrudan satınca kâr. Hayvan aynı, değişen satış yolu.</span></div>
+    <div class="tip"><span><b>Sermayeyi ucuza bul.</b> Kırsalda Bereket projesi seçilen üreticilere 100 baş koyun veya keçiyi faizsiz krediyle veriyor (2 yıl ödemesiz, 7 yıl vade). Tarım kredisinde faizin büyük kısmını devlet karşılıyor.</span></div>
+    <div class="tip"><span><b>Hibeyi araştır.</b> Kırsal kalkınma programlarında makine, ekipman ve tesis yatırımına %50–70 hibe var. Şartlar her yıl değişir; başvurmadan önce ilçe tarım müdürlüğüne sor.</span></div>
+  </section>
+</div>
+<footer class="foot">
+  <p>Bu hesap fikir vermek içindir, yatırım tavsiyesi değildir. Rakamlar Aralık 2026 fiyatlarıyla yapılmış örnek hesaplardır; bölgene göre çok değişebilir. Kaz satırları "100 Kaz Ne Kadar Kazandırır?" videosunun hesabından alındı.</p>
+  <div class="acts">
+    <a class="btn" href="../">Diğer hesaplayıcılar</a>
+    <a class="btn pri" href="https://www.youtube.com/@verimhesabi" target="_blank" rel="noopener">YouTube kanalı</a>
+    <a class="btn wa" href="https://whatsapp.com/channel/0029Vb9wIKyLikgBI4ZciC2B" target="_blank" rel="noopener">WhatsApp kanalına katıl</a>
+  </div>
+</footer>
+<script>
+(function(){
+var ROWS=[
+ ['koyun','Koyun','Kuzu satışı (100 başlık sürü)',3456,'koyun','../koyun/'],
+ ['koyund','Koyun','Kuzu satışı + hayvan bakım desteği (150 TL/ay)',5256,'koyun','../koyun/'],
+ ['inek','Süt ineği','Süt, buzağı ve kesime giden inek',75120,'inek','../sut-inegi/'],
+ ['besik','Besi danası','Kesimhaneye karkas (601 TL/kg)',-17700,'dana','../besi-danasi/'],
+ ['besiq','Besi danası','Kurban pazarına canlı (510 TL/kg)',70420,'tosun','../besi-danasi/'],
+ ['yumt','Yumurta tavuğu','Toptancıya (yumurta başı ~1 TL zarar)',-260,'tavuk','../tavuk/'],
+ ['yumk','Yumurta tavuğu','Köyden doğrudan, tanesi 8 TL',500,'tavuk','../tavuk/'],
+ ['kazc','Kaz','Canlı aracıya (palaz başı, bir sezon)',738,'kaz','../kaz/'],
+ ['kazk','Kaz','Kesip kendin sat (palaz başı, bir sezon)',2586,'kaz','../kaz/']
+];
+var KEY='vh-asgari-v1',st={ay:28075.5,bk:10156.73,bkOn:false,v:{}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+var nf=function(v){return new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(v)};
+var $=function(id){return document.getElementById(id)};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var list=$('list');
+function build(){
+ list.innerHTML=ROWS.map(function(r){var v=st.v[r[0]]!==undefined?st.v[r[0]]:r[3];return '<div class="an"><div><h3><a href="'+r[5]+'" style="color:inherit">'+r[1]+'</a></h3><p>'+r[2]+' · <a href="'+r[5]+'">Ayrıntılı hesap</a></p></div><div class="inp"><input type="number" inputmode="decimal" step="100" data-k="'+r[0]+'" value="'+v+'" aria-label="'+r[1]+', '+r[2]+': baş başına yıllık kâr"><span>TL/yıl</span></div><div class="ans" id="a-'+r[0]+'"></div></div>'}).join('');
+ $('ay').value=st.ay;$('bk').value=st.bk;
+}
+var last='';
+function render(){
+ var goal=(st.ay+(st.bkOn?st.bk:0))*12;
+ $('goal').textContent=nf(goal)+' TL';
+ $('bk0').setAttribute('aria-pressed',!st.bkOn);$('bk1').setAttribute('aria-pressed',st.bkOn);
+ var lines=[];
+ ROWS.forEach(function(r){
+  var v=st.v[r[0]]!==undefined?st.v[r[0]]:r[3],el=$('a-'+r[0]);
+  if(!(v>0)){el.innerHTML='<span class="neg">Hiçbir sayı<br>yetmez</span>';el.className='ans';lines.push(r[1]+' ('+r[2]+'): hiçbir sayı yetmez')}
+  else{var n=Math.ceil(goal/v);el.innerHTML=nf(n)+' '+r[4]+'<small>ayda ≈ '+nf(Math.round(n*v/12))+' TL</small>';el.className='ans pos';lines.push(r[1]+' ('+r[2]+'): '+nf(n)+' '+r[4])}
+ });
+ last='Köyde asgari ücret için kaç hayvan lazım?'+(st.bkOn?' (Bağ-Kur dahil)':'')+'\n'+lines.join('\n')+'\nKendi rakamınla hesapla: https://verimhesabi.github.io/asgari-ucret/';
+}
+list.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;var v=parseFloat(e.target.value);if(!isFinite(v))return;st.v[k]=v;save();render()});
+$('ay').addEventListener('input',function(e){var v=parseFloat(e.target.value);if(isFinite(v)&&v>0){st.ay=v;save();render()}});
+$('bk').addEventListener('input',function(e){var v=parseFloat(e.target.value);if(isFinite(v)&&v>=0){st.bk=v;save();render()}});
+$('bk0').addEventListener('click',function(){st.bkOn=false;save();render()});
+$('bk1').addEventListener('click',function(){st.bkOn=true;save();render()});
+$('reset').addEventListener('click',function(){st={ay:28075.5,bk:10156.73,bkOn:st.bkOn,v:{}};save();build();render()});
+$('copy').addEventListener('click',function(){var o=$('copied');var done=function(){o.textContent='Kopyalandı. WhatsApp\'a yapıştırabilirsin.'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(last).then(done,function(){o.textContent=last})}else{o.textContent=last}});
+build();render();
+})();
+</script>
+</body>
+</html>

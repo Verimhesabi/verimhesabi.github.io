@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koyun Kâr Hesaplayıcı | Verim Hesabı</title>
+<meta name="description" content="Koyun sürüsü yılda ne kadar kazandırır? Kuzu satışı, yem, destekler ve asgari ücret için kaç koyun gerektiğini kendi rakamlarınla hesapla.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Verim Hesabı"><meta property="og:title" content="Koyun Kâr Hesaplayıcı | Verim Hesabı"><meta property="og:description" content="Koyun sürüsü yılda ne kadar kazandırır? Kuzu satışı, yem, destekler ve asgari ücret için kaç koyun gerektiğini kendi rakamlarınla hesapla."><meta property="og:url" content="https://verimhesabi.github.io/koyun/"><meta property="og:image" content="https://verimhesabi.github.io/medya/onizleme-v2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ortak/hesap.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"><span id="sbarL">Net kâr</span><strong id="sbarV">0 TL</strong></div>
+<header class="top">
+  <div class="brand"><span><b>V</b>Verim Hesabı</span><a href="../">← Tüm hesaplayıcılar</a></div>
+  <h1>Koyun kâr eder mi? Kendi rakamınla hesapla</h1>
+  <p class="lead">Sürünü, kuzu fiyatını ve yem giderini kendi bölgene göre değiştir, sonuç anında güncellenir. Kutulardaki rakamlar Aralık 2026 için örnek değerlerdir, kesin fiyat değildir.</p>
+  <div class="modes" id="modes" role="group" aria-label="Satış yolu"></div>
+</header>
+<main>
+  <section class="panel res" aria-live="polite">
+    <h2 id="rTitle"></h2>
+    <p class="note" id="rSub"></p>
+    <div class="big" id="net">0 TL</div>
+    <div class="note" id="netNote"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend" id="legend"></div>
+    <div class="asg" id="asg"></div>
+    <div class="tips">
+      <h3>Nasıl kâra geçer?</h3>
+      <div id="tips"></div>
+    </div>
+    <details><summary>Hesabın dökümü</summary><table class="sum" id="sum"></table></details>
+  </section>
+  <section class="panel">
+    <h2>Rakamların</h2>
+    <p class="note">Bildiğin fiyatları gir. Bilmediklerini örnek değerde bırakabilirsin.</p>
+    <form id="form" autocomplete="off"></form>
+    <div class="acts">
+      <span id="presets" style="display:contents"></span>
+      <button type="button" class="btn" id="reset">Örnek değerlere dön</button>
+      <button type="button" class="btn pri" id="copy">Sonucu kopyala</button>
+    </div>
+    <p class="note" id="copied" style="margin-top:8px"></p>
+  </section>
+</main>
+<footer class="foot">
+  <p>Bu hesap fikir vermek içindir, yatırım tavsiyesi değildir. Kuzu fiyatı bölgeye göre çok değişir (Marmara'da 700 TL'ye yakın, İç Anadolu'da 580 TL civarı). Koyunları ve ağılı satın alma parası, kredi ve senin emeğin dahil değil. Yapağı, süt ve gübre geliri de hesaba katılmadı.</p>
+  <div class="acts">
+    <a class="btn" href="../">Diğer hesaplayıcılar</a>
+    
+    <a class="btn" href="https://www.youtube.com/@verimhesabi" target="_blank" rel="noopener">YouTube kanalı</a>
+    <a class="btn wa" href="https://whatsapp.com/channel/0029Vb9wIKyLikgBI4ZciC2B" target="_blank" rel="noopener">WhatsApp kanalına katıl</a>
+  </div>
+</footer>
+<script>
+window.VH={name:"Koyun",key:"vh-koyun-v1",url:"https://verimhesabi.github.io/koyun/",presets:[["50 koyun", {"n": 50}], ["100 koyun", {"n": 100}], ["200 koyun", {"n": 200}]],
+models:{
+ kuzu:{label:'Kuzu satışı',title:'Bir yılın sonucu',unit:'koyun',
+  fields:[
+   ['Sürü',[['n','Sürü (koç dahil)','baş',100,1],['b','Doğum oranı','%',100,1,'Koyun başına yılda doğan kuzu (100 = koyun başı 1 kuzu)'],['y','Kuzu yaşama oranı','%',90,1],['a','Sürüye ayrılan dişi kuzu','%',10,1,'Sürünün yüzdesi kadar kuzu, yenilemek için satılmaz']]],
+   ['Satış',[['w','Kuzu karkas ağırlığı','kg',18,0.5],['s','Kuzu karkas fiyatı','TL/kg',617,1,'Türkiye ortalaması, Ekim 2026']]],
+   ['Destekler',[['d','Kuzu ve diğer devlet destekleri (koyun başı)','TL/yıl',381,1],['h','Hayvan bakım desteği (koyun başı)','TL/ay',0,10,'Kırsalda Bereket projesindekilere 150 TL']]],
+   ['Giderler',[['f','Yem: yonca, saman, kesif (koyun başı)','TL/yıl',4710,10],['o','Veteriner, ilaç, elektrik, su, nakliye, altlık (koyun başı)','TL/yıl',1100,10],['c','Çoban maaşı','TL/ay',0,500,'Kendin bakıyorsan 0 bırak']]]
+  ],
+  calc(x){
+   const sold=Math.max(x.n*x.b/100*x.y/100-x.n*x.a/100,0);
+   const inc=[['Kuzu satışı',sold*x.w*x.s],['Devlet destekleri',x.n*(x.d+x.h*12)]];
+   const cost=[['Yem',x.n*x.f],['Veteriner, enerji, nakliye, altlık',x.n*x.o],['Çoban',x.c*12]];
+   const I=inc[0][1]+inc[1][1],C=cost.reduce((a,b)=>a+b[1],0),N=I-C,per=N/Math.max(x.n,1);
+   const other=C-x.n*x.f;
+   return {inc,cost,I,C,N,perYear:per,
+    kpis:[['Koyun başı yıllık',per,'TL'],['Aylık ortalama',N/12,'TL'],['Satılan kuzu',sold,'adet'],['Kuzu başı satış',x.w*x.s,'tl']],
+    be:[['Zarar etmemek için en düşük kuzu karkas fiyatı',(C-inc[1][1])/Math.max(sold*x.w,1e-9),'TL/kg'],['Koyun başı yem en fazla şu olabilir',(I-other)/Math.max(x.n,1),'TL/yıl']],
+    levers:[['Kuzuyu aracısız satıp kiloya 50 TL fazla alırsan',{s:x.s+50}],[x.h>0?'Hayvan bakım desteği kesilirse':'Hayvan bakım desteğine girersen (150 TL/ay)',{h:x.h>0?0:150}],['Yemi %10 ucuza bulursan',{f:x.f*0.9}],['Kuzu kaybını yarıya indirirsen',{y:100-(100-x.y)/2}],[x.c>0?'Çobanı bırakıp kendin bakarsan':'Çoban tutarsan (ayda asgari ücret kadar)',{c:x.c>0?0:28076}]]};
+  }
+ }
+}
+};
+</script>
+<script src="../ortak/hesap.js"></script>
+</body>
+</html>
