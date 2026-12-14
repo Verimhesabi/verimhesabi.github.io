@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavuk Kâr Hesaplayıcı</title>
+<meta name="description" content="Etlik piliç ve yumurta tavuğu için kâr-zarar hesabını kendi rakamlarınla yap. Verim Hesabı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0a1228);--panel:light-dark(#ffffff,#121d3b);--ink:light-dark(#0f1f3d,#eef2fb);--soft:light-dark(#5a6684,#9eabc9);--line:light-dark(#d8deea,#26345c);--navy:#0f1f3d;--yel:#f5c518;--red:light-dark(#d1433b,#ff6b61);--grn:light-dark(#1a8f4c,#3fcf7f);--field:light-dark(#f6f8fc,#0d1631)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff;padding:22px max(4vw,16px) 70px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;color:#c9d3ea}
+.brand>span{display:flex;align-items:center;gap:10px}
+.brand b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--yel);color:var(--navy);font-weight:800}
+.brand a{color:#c9d3ea;text-decoration:none;font-weight:600;font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.brand a:hover{color:#fff}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 6px;text-wrap:balance}
+.lead{margin:0;color:#c9d3ea;max-width:62ch}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.modes button{font:600 16px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #3a4c7a;background:transparent;color:#fff;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--navy)}
+.modes button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;padding:0 max(4vw,16px) 40px;margin-top:-48px;max-width:1240px;margin-inline:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.res{position:sticky;top:16px;align-self:start}
+h2{font-size:19px;margin:0 0 4px}
+.note{font-size:13px;color:var(--soft);margin:0 0 14px}
+.grp{border:0;margin:0 0 14px;padding:0}
+.grp legend{font-weight:700;font-size:14px;color:var(--soft);padding:0;margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.row label{font-size:15px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--field);height:44px}
+.inp input{width:100%;font:600 16px Manrope,sans-serif;border:0;background:transparent;color:var(--ink);padding:0 8px;text-align:right;height:100%;border-radius:10px}
+.inp span{font-size:13px;color:var(--soft);padding-right:9px;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.pri{background:var(--yel);border-color:var(--yel);color:#0f1f3d}
+.btn.wa{background:#25d366;border-color:#25d366;color:#06301a}
+.big{font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.03em;white-space:nowrap;margin:8px 0 4px}
+.pos{color:var(--grn)}.neg{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--field);border-radius:12px;padding:10px 12px}
+.kpi small{display:block;font-size:13px;color:var(--soft)}
+.kpi strong{font-size:20px;font-weight:800;white-space:nowrap}
+.bars{margin:6px 0 4px}
+.bl{display:grid;grid-template-columns:4.2em minmax(0,1fr) 7.5em;align-items:center;gap:10px;margin:8px 0}
+.bl>span:first-child{font-weight:700;font-size:14px}
+.track{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--field)}
+.track i{display:block;height:100%;transition:width .35s ease}
+.bl .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin:4px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.tips{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.tips h3{margin:0 0 8px;font-size:17px}
+.tip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.tip b{white-space:nowrap}
+details{margin-top:14px;font-size:14px;color:var(--soft)}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px}
+.sum td{padding:3px 0}.sum td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum{width:100%;border-collapse:collapse}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--soft)}
+.foot .acts{margin:12px 0 0}
+.bar{display:none}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}.bar{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:10px 16px;font-weight:700}.bar strong{font-size:20px;white-space:nowrap}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr) 8.2em}.bl{grid-template-columns:3.6em minmax(0,1fr) 6.6em}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="sbar" aria-hidden="true"><span id="sbarL">Net kâr</span><strong id="sbarV">0 TL</strong></div>
+<header class="top">
+  <div class="brand"><span><b>V</b>Verim Hesabı</span><a href="../">← Tüm hesaplayıcılar</a></div>
+  <h1>Tavuk kâr eder mi? Kendi rakamınla hesapla</h1>
+  <p class="lead">Fiyatları bölgene göre değiştir, sonuç anında güncellenir. Kutulardaki rakamlar Aralık 2026 için örnek tahmindir, kesin fiyat değildir.</p>
+  <div class="modes" role="group" aria-label="Hesap türü">
+    <button type="button" id="m-et" aria-pressed="true">Etlik piliç (42 gün)</button>
+    <button type="button" id="m-yu" aria-pressed="false">Yumurta tavuğu (yıllık)</button>
+  </div>
+</header>
+<main>
+  <section class="panel res" aria-live="polite">
+    <h2 id="rTitle">Bir dönemin sonucu</h2>
+    <p class="note" id="rSub"></p>
+    <div class="big" id="net">0 TL</div>
+    <div class="note" id="netNote"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend" id="legend"></div>
+    <div class="tips">
+      <h3>Nasıl kâra geçer?</h3>
+      <div id="tips"></div>
+    </div>
+    <details><summary>Hesabın dökümü</summary><table class="sum" id="sum"></table></details>
+  </section>
+  <section class="panel">
+    <h2>Rakamların</h2>
+    <p class="note">Bildiğin fiyatları gir. Bilmediklerini örnek değerde bırakabilirsin.</p>
+    <form id="form" autocomplete="off"></form>
+    <div class="acts">
+      <button type="button" class="btn" id="p-small">50 tavuk</button>
+      <button type="button" class="btn" id="p-big">1.000 tavuk</button>
+      <button type="button" class="btn" id="reset">Örnek değerlere dön</button>
+      <button type="button" class="btn pri" id="copy">Sonucu kopyala</button>
+    </div>
+    <p class="note" id="copied" style="margin-top:8px"></p>
+  </section>
+</main>
+<footer class="foot">
+  <p>Bu hesap fikir vermek içindir, yatırım tavsiyesi değildir. Hastalık, fiyat düşüşü ve kümes yatırımı (bina, ekipman, amortisman) hesaba dahil değil.</p>
+  <div class="acts">
+    <a class="btn" href="../">Diğer hesaplayıcılar</a>
+    <a class="btn pri" href="https://www.youtube.com/@verimhesabi" target="_blank" rel="noopener">YouTube kanalı</a>
+    <a class="btn wa" href="https://whatsapp.com/channel/0029Vb9wIKyLikgBI4ZciC2B" target="_blank" rel="noopener">WhatsApp kanalına katıl</a>
+  </div>
+</footer>
+<script>
+{
+const MODELS={
+ et:{
+  title:'Bir dönemin sonucu (42 gün)',unit:'kuş',
+  fields:[
+   ['Sürü',[['n','Civciv sayısı','adet',1000,1],['c','Civciv fiyatı','TL/adet',28,0.5],['m','Ölüm oranı','%',5,0.5]]],
+   ['Büyüme',[['w','Kesim ağırlığı (canlı)','kg',2.6,0.1],['f','Kuş başı yem (kesime kadar)','kg',4.2,0.1]]],
+   ['Fiyatlar',[['p','Yem fiyatı','TL/kg',22,0.5],['s','Canlı satış fiyatı','TL/kg',72,1]]],
+   ['Diğer giderler',[['v','Aşı ve ilaç','TL/kuş',6,0.5],['e','Altlık, ısınma, su','TL/kuş',12,0.5],['o','İşçilik ve diğer','TL/dönem',5000,100],['d','Yılda dönem sayısı','dönem',5,1]]]
+  ],
+  calc(x){
+   const sold=x.n*(1-x.m/100),dead=x.n-sold;
+   const feedKg=sold*x.f+dead*x.f*0.3;
+   const inc=[['Piliç satışı',sold*x.w*x.s]];
+   const cost=[['Yem',feedKg*x.p],['Civciv',x.n*x.c],['Aşı, ilaç',x.n*x.v],['Altlık, ısınma',x.n*x.e],['Diğer',x.o]];
+   const I=inc.reduce((a,b)=>a+b[1],0),C=cost.reduce((a,b)=>a+b[1],0),N=I-C;
+   const nonFeed=C-feedKg*x.p;
+   return {inc,cost,I,C,N,per:N/Math.max(x.n,1),year:N*x.d,
+    kpis:[['Kuş başı',N/Math.max(x.n,1),'TL'],['Yıllık ('+x.d+' dönem)',N*x.d,'TL'],['Satılan kuş',sold,'adet'],['Yem dönüşümü',feedKg/Math.max(sold*x.w,1e-9),'kg yem / kg et']],
+    be:[['Zarar etmemek için en düşük satış fiyatı',C/Math.max(sold*x.w,1e-9),'TL/kg'],['Yemi en fazla şu fiyata alabilirsin',(I-nonFeed)/Math.max(feedKg,1e-9),'TL/kg']],
+    levers:[['Satış fiyatın %10 artarsa',{s:x.s*1.1}],['Ölüm oranı yarıya inerse',{m:x.m/2}],['Yemi %10 ucuza toplu alırsan',{p:x.p*0.9}],['Kuşları 0,2 kg daha ağır kesersen (biraz daha yemle)',{w:x.w+0.2,f:x.f+0.35}]]};
+  }
+ },
+ yu:{
+  title:'Bir yılın sonucu',unit:'tavuk',
+  fields:[
+   ['Sürü',[['n','Tavuk sayısı','adet',50,1],['c','Yarka fiyatı (16–18 haftalık)','TL/adet',350,5],['m','Yıl içinde ölüm ve ayıklama','%',8,0.5],['t','Süre','ay',12,1]]],
+   ['Verim',[['r','Yumurtlama oranı','%',75,1],['k','Kırık ve satılamayan','%',5,0.5],['g','Günlük yem (tavuk başı)','gram',125,1]]],
+   ['Fiyatlar',[['p','Yem fiyatı','TL/kg',30,0.5],['s','Yumurta satış fiyatı','TL/adet',7,0.25],['z','Dönem sonu kesimlik satış','TL/tavuk',150,5]]],
+   ['Diğer giderler',[['v','Aşı ve ilaç','TL/tavuk',20,1],['o','Su, altlık, elektrik','TL/ay',300,10]]]
+  ],
+  calc(x){
+   const avg=x.n*(1-x.m/200),days=x.t*30.4,left=x.n*(1-x.m/100);
+   const eggs=avg*days*x.r/100*(1-x.k/100);
+   const feedKg=avg*days*x.g/1000;
+   const inc=[['Yumurta satışı',eggs*x.s],['Kesimlik satış',left*x.z]];
+   const cost=[['Yem',feedKg*x.p],['Yarka',x.n*x.c],['Aşı, ilaç',x.n*x.v],['Su, altlık, elektrik',x.t*x.o]];
+   const I=inc.reduce((a,b)=>a+b[1],0),C=cost.reduce((a,b)=>a+b[1],0),N=I-C;
+   const nonFeed=C-feedKg*x.p;
+   return {inc,cost,I,C,N,per:N/Math.max(x.n,1),year:N*12/Math.max(x.t,1),
+    kpis:[['Tavuk başı',N/Math.max(x.n,1),'TL'],['Aylık ortalama',N/Math.max(x.t,1),'TL'],['Satılan yumurta',eggs,'adet'],['Yumurta başı maliyet',(C-left*x.z)/Math.max(eggs,1e-9),'TL']],
+    be:[['Zarar etmemek için en düşük yumurta fiyatı',(C-left*x.z)/Math.max(eggs,1e-9),'TL/adet'],['Yemi en fazla şu fiyata alabilirsin',(I-nonFeed)/Math.max(feedKg,1e-9),'TL/kg']],
+    levers:[['Yumurtayı toptancı yerine doğrudan satıp 1 TL fazla alırsan',{s:x.s+1}],['Yumurtlama oranı 5 puan artarsa',{r:Math.min(x.r+5,100)}],['Yemi %10 ucuza toplu alırsan',{p:x.p*0.9}],['Ölüm ve ayıklama yarıya inerse',{m:x.m/2}]]};
+  }
+ }
+};
+const nf=(v,d=0)=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const tl=v=>nf(Math.round(v))+' TL';
+const sign=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(Math.round(v)))+' TL';
+const COLS=['#d1433b','#e0733a','#e9a23b','#b8566f','#8d6bb0'];
+const KEY='vh-tavuk-v1';
+let mode='et',vals={};
+const defaults=m=>Object.fromEntries(MODELS[m].fields.flatMap(g=>g[1]).map(f=>[f[0],f[3]]));
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&MODELS[s.mode]){mode=s.mode;vals=s.vals||{}}}catch(e){}
+const cur=()=>Object.assign(defaults(mode),vals[mode]||{});
+const form=document.getElementById('form');
+function buildForm(){
+ const x=cur();
+ form.innerHTML=MODELS[mode].fields.map(g=>'<fieldset class="grp"><legend>'+g[0]+'</legend>'+g[1].map(f=>'<div class="row"><label for="i-'+mode+'-'+f[0]+'">'+f[1]+'</label><div class="inp"><input id="i-'+mode+'-'+f[0]+'" data-k="'+f[0]+'" type="number" inputmode="decimal" min="0" step="'+f[4]+'" value="'+x[f[0]]+'"><span>'+f[2]+'</span></div></div>').join('')+'</fieldset>').join('');
+ document.getElementById('m-et').setAttribute('aria-pressed',mode==='et');
+ document.getElementById('m-yu').setAttribute('aria-pressed',mode==='yu');
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({mode,vals}))}catch(e){}}
+let last='';
+function render(){
+ const M=MODELS[mode],x=cur(),r=M.calc(x);
+ document.getElementById('rTitle').textContent=M.title;
+ document.getElementById('rSub').textContent=nf(x.n)+' '+M.unit+' için, girdiğin fiyatlarla';
+ const net=document.getElementById('net');
+ net.textContent=sign(r.N);net.className='big '+(r.N>=0?'pos':'neg');
+ document.getElementById('netNote').textContent=r.N>=0?'Net kâr: gelir, giderleri karşılıyor.':'Net zarar: giderler geliri aşıyor.';
+ document.getElementById('sbarL').textContent=r.N>=0?'Net kâr':'Net zarar';
+ document.getElementById('sbarV').textContent=sign(r.N);
+ document.getElementById('kpis').innerHTML=r.kpis.map(k=>'<div class="kpi"><small>'+k[0]+'</small><strong>'+(k[2]==='TL'?sign(k[1]):nf(k[1],k[1]<20&&k[1]%1?2:0)+' <small style="display:inline">'+k[2]+'</small>')+'</strong></div>').join('');
+ const max=Math.max(r.I,r.C,1);
+ const incT='<div class="track">'+r.inc.map((a,i)=>'<i style="width:'+(a[1]/max*100)+'%;background:'+(i?'#5fbf86':'var(--grn)')+'" title="'+a[0]+'"></i>').join('')+'</div>';
+ const cosT='<div class="track">'+r.cost.map((a,i)=>'<i style="width:'+(a[1]/max*100)+'%;background:'+COLS[i]+'" title="'+a[0]+'"></i>').join('')+'</div>';
+ document.getElementById('bars').innerHTML='<div class="bl"><span>Gelir</span>'+incT+'<span class="v">'+tl(r.I)+'</span></div><div class="bl"><span>Gider</span>'+cosT+'<span class="v">'+tl(r.C)+'</span></div>';
+ document.getElementById('legend').innerHTML=r.cost.map((a,i)=>'<span><i style="background:'+COLS[i]+'"></i>'+a[0]+' %'+nf(a[1]/Math.max(r.C,1)*100)+'</span>').join('');
+ const tips=r.be.map(b=>'<div class="tip"><span>'+b[0]+'</span><b>'+nf(b[1],2)+' '+b[2]+'</b></div>').join('')+r.levers.map(l=>{const y=Object.assign({},x,l[1]);const d=M.calc(y).N-r.N;return '<div class="tip"><span>'+l[0]+'</span><b class="'+(d>=0?'pos':'neg')+'">'+sign(d)+'</b></div>'}).join('');
+ document.getElementById('tips').innerHTML=tips;
+ document.getElementById('sum').innerHTML=r.inc.map(a=>'<tr><td>'+a[0]+'</td><td class="pos">+'+tl(a[1])+'</td></tr>').join('')+r.cost.map(a=>'<tr><td>'+a[0]+'</td><td class="neg">−'+tl(a[1])+'</td></tr>').join('')+'<tr><td><b>Net</b></td><td><b>'+sign(r.N)+'</b></td></tr>';
+ last=(mode==='et'?'Etlik piliç, ':'Yumurta tavuğu, ')+nf(x.n)+' '+M.unit+': gelir '+tl(r.I)+', gider '+tl(r.C)+', net '+sign(r.N)+' ('+M.title.toLowerCase()+'). Kendi rakamınla hesapla: https://verimhesabi.github.io/tavuk/';
+}
+form.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=parseFloat(e.target.value);if(!isFinite(v)||v<0)return;vals[mode]=Object.assign({},vals[mode]||{},{[k]:v});save();render()});
+function setMode(m){mode=m;buildForm();render();save()}
+document.getElementById('m-et').addEventListener('click',()=>setMode('et'));
+document.getElementById('m-yu').addEventListener('click',()=>setMode('yu'));
+document.getElementById('reset').addEventListener('click',()=>{vals[mode]={};save();buildForm();render()});
+document.getElementById('p-small').addEventListener('click',()=>{vals[mode]=Object.assign({},vals[mode]||{},{n:50});save();buildForm();render()});
+document.getElementById('p-big').addEventListener('click',()=>{vals[mode]=Object.assign({},vals[mode]||{},{n:1000});save();buildForm();render()});
+document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText(last);o.textContent='Kopyalandı. WhatsApp\'a yapıştırabilirsin.'}catch(e){o.textContent=last}});
+buildForm();render();
+}
+</script>
+</body>
+</html>
