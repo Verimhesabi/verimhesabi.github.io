@@ -47,7 +47,15 @@
   </section>
 </main>
 <footer class="foot">
-  <p>Bu hesap fikir vermek içindir, yatırım tavsiyesi değildir. Verim ve çilek fiyatı bölgeye, sezona ve satış yoluna göre çok değişir. Arazi bedeli, kredi faizi, amortisman ve senin kendi emeğin hesaba dahil değil. Hibe oranı yalnızca geri dönüş süresini etkiler; hibe başvurusu ve şartları için il tarım müdürlüğüne danış.</p>
+  <p>Bu hesap fikir vermek içindir, yatırım tavsiyesi değildir. Örnek değerler Akdeniz kıyısında naylon örtülü, temel donanımlı bir sera ve serayı sahibinin kendisinin çalıştırdığı varsayımına göre seçildi. Verim ve çilek fiyatı bölgeye, sezona ve satış yoluna göre çok değişir. Arazi bedeli, kredi faizi ve senin kendi emeğin hesaba dahil değil. Hibe oranı yalnızca geri dönüş süresini etkiler; şartlar için il tarım müdürlüğüne danış.</p>
+  <details style="margin:0 0 14px"><summary>Rakamlar nereden geliyor?</summary>
+  <ul style="margin:8px 0 0;padding-left:18px;line-height:1.6">
+   <li>Kurulum (naylon kabuk + temel topraksız donanım 3,0-3,7 milyon TL), ısıtma, ambalaj-nakliye, yenileme payı ve sigorta bantları: <a href="https://dogusera.com/1-donum-topraksiz-sera-maliyeti/" target="_blank" rel="noopener">Doğu Sera, 1 dönüm topraksız sera maliyeti 2026</a></li>
+   <li>Fide fiyatı (tanesi 11 TL, 2026): <a href="https://www.yenisakarya.com/cilek-ureticisi-maliyetlerden-dertli-sadece-fideye-275-bin-lira-verdik" target="_blank" rel="noopener">Bursa çilek üreticisi haberi, Mayıs 2026</a></li>
+   <li>Dönüm başı fide sayısı ve verim: Antalya'da dönüme 15.000 fide (<a href="https://www.turkiyegazetesi.com.tr/ekonomi/kendi-islerinin-patronu-oldular-topraksiz-tarimla-serada-cilek-uretiyorlar-1099752" target="_blank" rel="noopener">Türkiye Gazetesi</a>); Serik'te 10 dönümde 175.000 kök, 100 ton hedef, 15 milyon TL ciro (<a href="https://www.turkiyegazetesi.com.tr/ekonomi/almanyada-ogrendi-antalyada-uretmeye-basladi-10-donum-araziden-15-milyon-lira-kazanac-1783284" target="_blank" rel="noopener">Türkiye Gazetesi</a>)</li>
+   <li>İşçi maliyeti (asgari ücretin işverene maliyeti 40.214 TL/ay): <a href="https://csgb.gov.tr/tr/poco-pages/asgari-ucret/" target="_blank" rel="noopener">Çalışma ve Sosyal Güvenlik Bakanlığı</a></li>
+   <li>Gübre, ilaç ve bombus payı: fide giderine oranla, <a href="https://www.yatirimadestek.gov.tr/pdf/assets/upload/fizibiliteler/hatay-ili-cilek-uretim-serasi-on-fizibilite-raporu2021.pdf" target="_blank" rel="noopener">Hatay çilek serası ön fizibilite raporu</a> gider dağılımından</li>
+  </ul></details>
   <div class="acts">
     <a class="btn" href="../">Diğer hesaplayıcılar</a>
     <a class="btn" href="https://www.youtube.com/watch?v=eDxKpKlr_Nw" target="_blank" rel="noopener">Videoyu izle</a>
@@ -56,24 +64,26 @@
   </div>
 </footer>
 <script>
-window.VH={name:"Topraksız çilek serası",key:"vh-cilek-v1",url:"https://verimhesabi.github.io/cilek-serasi/",presets:[["1 dönüm", {"n": 1}], ["2 dönüm", {"n": 2}], ["5 dönüm", {"n": 5}]],
+window.VH={name:"Topraksız çilek serası",key:"vh-cilek-v2",url:"https://verimhesabi.github.io/cilek-serasi/",presets:[["1 dönüm", {"n": 1}], ["2 dönüm", {"n": 2}], ["5 dönüm", {"n": 5}]],
 models:{
  sera:{label:'Çilek satışı',title:'Bir yılın sonucu',unit:'dönüm',
   fields:[
    ['Sera',[['n','Sera büyüklüğü','dönüm',1,0.5],['k','Kurulum maliyeti (dönüm başı)','TL',3300000,10000,'Sera, topraksız üretim sistemi, sulama ve gübreleme ünitesi'],['g','Hibe oranı','%',0,5,'Hibe alırsan kurulumun bu kadarını devlet karşılar (ör. %50). Yalnızca geri dönüş süresini değiştirir']]],
    ['Üretim ve satış',[['v','Yıllık verim (dönüm başı)','kg',10000,100,'Videodaki örnek: dönüm başı 10 ton'],['z','Satılamayan, fire','%',0,1],['f','Ortalama satış fiyatı','TL/kg',160,1,'Sezon ortalaması; sezon başı yüksek, sonu düşük']]],
-   ['Yıllık giderler (dönüm başı)',[['a','Fide','TL/yıl',180000,1000],['b','Gübre ve besin çözeltisi','TL/yıl',120000,1000],['i','İşçilik (dikim, hasat, paketleme)','TL/yıl',240000,1000,'Aile emeğiyle yapıyorsan düşür'],['e','Elektrik, su, ısıtma','TL/yıl',80000,1000],['l','İlaç ve bitki koruma','TL/yıl',40000,1000],['p','Ambalaj, nakliye, komisyon','TL/yıl',100000,1000],['s','Bakım ve sarf (naylon, torf, yedek parça)','TL/yıl',60000,1000]]]
+   ['Fide',[['a','Fide sayısı (dönüm başı)','adet',16000,500,'Topraksızda dönüme 15.000-17.500 fide dikiliyor'],['ap','Fide fiyatı','TL/adet',11,0.5,'2026 sezonu üretici alış fiyatı']]],
+   ['Yıllık giderler (dönüm başı)',[['b','Gübre ve besin çözeltisi','TL/yıl',60000,1000],['l','İlaç, bitki koruma, bombus arısı','TL/yıl',30000,1000],['e','Isıtma (don koruma), elektrik, su','TL/yıl',150000,1000,'Akdeniz kıyısı. İç ve Doğu Anadolu\'da ısıtma 3-4 katına çıkar'],['p','Ambalaj, nakliye, hal komisyonu','TL/yıl',100000,1000],['r','Yenileme payı: naylon, kokopit, damla hattı','TL/yıl',60000,1000,'Her yıl kenara ayrılacak para; naylon 3-5 yılda, kokopit 2-3 sezonda yenilenir'],['s','Sigorta (TARSİM), bakım, idari','TL/yıl',20000,1000]]],
+   ['İşçilik',[['m','Hasat dönemi yardımcı işçi (dönüm başı)','kişi×ay',6,1,'Ör. 1 kişi 6 ay. Hasat kasımdan hazirana sürer'],['w','Daimi işçi','kişi',0,1,'Serayı kendin çalıştırıyorsan 0 bırak'],['u','Bir işçinin aylık maliyeti (SGK dahil)','TL/ay',40214,100,'2026 asgari ücretin işverene maliyeti']]]
   ],
   calc(x){
    const kg=x.n*x.v*(1-x.z/100);
    const inc=[['Çilek satışı',kg*x.f]];
-   const cost=[['Fide',x.n*x.a],['Gübre ve besin',x.n*x.b],['İşçilik',x.n*x.i],['Elektrik, su, ısıtma',x.n*x.e],['İlaç',x.n*x.l],['Ambalaj, nakliye, komisyon',x.n*x.p],['Bakım ve sarf',x.n*x.s]];
+   const cost=[['Fide',x.n*x.a*x.ap],['Gübre ve besin',x.n*x.b],['İlaç ve bombus',x.n*x.l],['Isıtma, elektrik, su',x.n*x.e],['İşçilik',(x.n*x.m+x.w*12)*x.u],['Ambalaj, nakliye, komisyon',x.n*x.p],['Yenileme payı',x.n*x.r],['Sigorta, bakım',x.n*x.s]];
    const I=inc[0][1],C=cost.reduce((s,c)=>s+c[1],0),N=I-C,per=N/Math.max(x.n,1e-9);
    const inv=x.n*x.k*(1-x.g/100);
    return {inc,cost,I,C,N,perYear:per,
     kpis:[['Dönüm başı yıllık',per,'TL'],['Aylık ortalama',N/12,'TL'],[N>0?'Yatırım geri dönüşü':'Yatırım geri dönmez',N>0?inv/N:0,'yıl'],['Kurulum (hibe düşülmüş)',inv,'tl']],
     be:[['Zarar etmemek için en düşük satış fiyatı',C/Math.max(kg,1e-9),'TL/kg'],['Zarar etmemek için en düşük verim',C/Math.max(x.n*x.f*(1-x.z/100),1e-9),'kg/dönüm']],
-    levers:[['Pazarda veya internetten aracısız satıp kiloya 30 TL fazla alırsan',{f:x.f+30}],['İyi yıl: verim %20 artarsa',{v:x.v*1.2}],['Zayıf yıl: verim %20 düşerse',{v:x.v*0.8}],['Fiyat kiloda 40 TL düşerse',{f:Math.max(x.f-40,0)}],['İşçiliğin yarısını aile emeğiyle karşılarsan',{i:x.i/2}]]};
+    levers:[['Pazarda veya internetten aracısız satıp kiloya 30 TL fazla alırsan',{f:x.f+30}],['İyi yıl: verim %20 artarsa',{v:x.v*1.2}],['Zayıf yıl: verim %20 düşerse',{v:x.v*0.8}],['Fiyat kiloda 40 TL düşerse',{f:Math.max(x.f-40,0)}],[x.w>0?'Daimi işçiyi bırakıp kendin çalışırsan':'Daimi işçi tutarsan (1 kişi, asgari ücret)',{w:x.w>0?0:1}],['Hasatta yardımcıyı aile emeğiyle karşılarsan',{m:0}]]};
   }
  }
 }
